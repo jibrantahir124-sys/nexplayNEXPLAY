@@ -1,0 +1,2 @@
+slug,title,genre,description,price,original_price,minutes,min_cpu,min_gpu,min_ram
+import-example-1,Example permitted catalog title,Adventure,Replace this row with metadata you have permission to use,100,120,30,,,

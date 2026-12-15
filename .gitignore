@@ -1,0 +1,4 @@
+/config/config.php
+*.sql.gz
+*.log
+.env

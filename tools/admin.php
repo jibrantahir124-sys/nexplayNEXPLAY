@@ -1,0 +1,2 @@
+<?php
+if(PHP_SAPI!=='cli')exit(1);$email=$argv[1]??'';if(!filter_var($email,FILTER_VALIDATE_EMAIL)){fwrite(STDERR,"Usage: php tools/admin.php registered-email\n");exit(1);} $c=require __DIR__.'/../config/config.php';$p=new PDO($c['dsn'],$c['user'],$c['password'],[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);$s=$p->prepare("UPDATE users SET role='admin' WHERE email=? AND active=1");$s->execute([$email]);echo $s->rowCount()?"Admin role granted.\n":"No change: account missing, inactive, or already admin.\n";
