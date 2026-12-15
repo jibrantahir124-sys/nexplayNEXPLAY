@@ -1,0 +1,44 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      NEXPLAY_ENV: production
+      DB_PASSWORD: ${NEXPLAY_DB_PASSWORD:?Set a strong database password}
+    expose:
+      - "80"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    mem_limit: 768m
+    cpus: 1.5
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1/health.php') === false ? 1 : 0);"]
+      interval: 30s
+      timeout: 5s
+      retries: 4
+      start_period: 120s
+  db:
+    build:
+      context: .
+      dockerfile: deploy/db.Dockerfile
+    environment:
+      MARIADB_DATABASE: nexplay
+      MARIADB_USER: nexplay
+      MARIADB_PASSWORD: ${NEXPLAY_DB_PASSWORD:?Set a strong database password}
+      MARIADB_ROOT_PASSWORD: ${NEXPLAY_DB_ROOT_PASSWORD:?Set a different strong root password}
+    volumes:
+      - nexplay_db:/var/lib/mysql
+    restart: unless-stopped
+    mem_limit: 1g
+    cpus: 1.5
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 60s
+volumes:
+  nexplay_db:

@@ -2,3 +2,10 @@
 *.sql.gz
 *.log
 .env
+.env.*
+!.env.example
+*.dump
+*.bak
+*backup*.sql
+*Backup*.sql
+public/assets/requirements-cache.js.tmp

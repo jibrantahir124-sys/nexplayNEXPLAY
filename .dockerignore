@@ -1,0 +1,10 @@
+.git
+.gitignore
+.env
+.env.*
+config/config.php
+**/*.log
+**/*.sql.gz
+**/*.dump
+**/*backup*.sql
+**/requirements-cache.js.tmp
